@@ -3,14 +3,14 @@
   <img src="https://img.shields.io/badge/CVSS-9.8-CRITICAL?style=for-the-badge&logo=securityscorecard"/>
   <img src="https://img.shields.io/badge/WordPress-Plugin-blue?style=for-the-badge&logo=wordpress"/>
   <img src="https://img.shields.io/badge/WooCommerce-purple?style=for-the-badge&logo=woocommerce"/>
-  <img src="https://img.shields.io/badge/Nuclei-Template-orange?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Author-Rimba%20Dirgantara-ff69b4?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python"/>
+  <img src="https://img.shields.io/badge/Author-Cyber%20DarkNay-ff69b4?style=for-the-badge"/>
 </p>
 
 <h1 align="center">🧨 CVE-2025-6440 – WooCommerce Designer Pro Unrestricted File Upload</h1>
 <p align="center">
   <strong>Unauthenticated Arbitrary File Upload via <code>wcdp_save_canvas_design_ajax</code></strong><br>
-  <em>WooCommerce Designer Pro plugin ≤ ?</em>
+  <em>WooCommerce Designer Pro plugin – Remote Code Execution (RCE)</em>
 </p>
 
 ---
@@ -29,21 +29,15 @@ The **WooCommerce Designer Pro** plugin for WordPress contains an **unauthentica
 
 | Plugin                        | Vulnerable Versions |
 | :---------------------------- | :------------------ |
-| WooCommerce Designer Pro      | All versions (?)    |
+| WooCommerce Designer Pro      | All versions (unpatched) |
 
-> **Note:** This vulnerability has been assigned **CVE-2025-6440**. The plugin may have been discontinued or never patched.
+> **Note:** This vulnerability has been assigned **CVE-2025-6440**. The plugin may be discontinued. No patch is available.
 
 ---
 
 ## 🔬 Proof of Concept (PoC)
 
-This Nuclei template detects the vulnerability by:
-
-1. Uploading a benign `.txt` file via the vulnerable AJAX endpoint.
-2. Verifying the upload was successful.
-3. Attempting to retrieve the uploaded file from the `wp-content/uploads/wcdp-uploads/temp/` directory.
-
-### 🚀 Usage with Nuclei
+### 🐍 Python Exploit
 
 ```bash
-nuclei -t cve-2025-6440.yaml -u https://target.com
+python CVE-2025-6440.py -u http://target.com/wordpress
